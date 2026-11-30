@@ -1,59 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LELYS Restaurant
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Definicion del proyecto
 
-## About Laravel
+LELYS Restaurant es un sitio web para el restaurante LELYS, que cuenta con dos localidades: Santa Lucia y Ojojona. El sitio presenta la informacion del restaurante, su menu, sus ubicaciones y sus eventos, y permite hacer pedidos de retiro y reservar el local para eventos como bodas y cumpleanos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Al entrar al sitio, lo primero que se pregunta es la localidad. Segun la que se seleccione, toda la informacion del sitio (inicio, menu, pedidos, reservas, ubicacion, galeria y eventos) cambia para mostrar solo lo de esa localidad.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Los pedidos y las reservas no se guardan en el sitio. El cliente llena un formulario y, al presionar el boton correspondiente, se abre WhatsApp con el mensaje ya escrito y el desglose completo, dirigido al restaurante. El sitio no envia el mensaje: el cliente lo revisa y lo envia desde WhatsApp. Los pedidos son solo para retirar en el local y no hay servicio de delivery.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+El proyecto se desarrolla desde cero con Laravel y Blade como frontend.
 
-## Learning Laravel
+## Que hace el sistema y que automatiza
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Actualmente el restaurante toma los pedidos de comida y las reservas del local de forma manual, anotando todo en papel. Esto obliga a repetir preguntas, a interpretar notas escritas a mano y a confirmar datos que pudieron quedar incompletos.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+El sistema automatiza la recopilacion de esa informacion:
 
-## Laravel Sponsors
+- Pedidos de comida: el cliente elige los platos y las cantidades desde el menu de la localidad, indica su nombre, la fecha y la hora de retiro, y agrega observaciones. El sistema calcula el total estimado y arma el desglose completo del pedido.
+- Reservas del local: el cliente indica su nombre, el tipo de evento (boda, cumpleanos u otro), la fecha, la hora, la cantidad de personas y los detalles del menu si los desea. El sistema ordena todos esos datos en una sola solicitud.
+- Envio al restaurante: en ambos casos el sistema genera un mensaje de WhatsApp con toda la informacion ya redactada y organizada, dirigido al restaurante. El cliente solo lo revisa y lo envia.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Con esto el restaurante recibe cada solicitud completa y con el mismo formato, sin depender de notas en papel, y el cliente no tiene que explicar su pedido o su reserva desde cero. Como las solicitudes llegan por WhatsApp, el restaurante conserva su forma actual de atender y confirmar, y el sistema no almacena los datos de los clientes.
 
-### Premium Partners
+## Tecnologias
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Laravel (backend y rutas)
+- Blade (vistas)
+- Base de datos relacional (SQLite por defecto en desarrollo)
+- Enlaces wa.me de WhatsApp para pedidos, reservas y consultas
+- Google Maps (mapa insertado por localidad)
 
-## Contributing
+## Localidades
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Santa Lucia: menu oficial con precios y menu descargable en PDF.
+- Ojojona: menu de referencia basado en el de Santa Lucia. Cambian aproximadamente tres platos y los precios, por lo que se muestra la advertencia de confirmar la informacion vigente con el restaurante. Incluye enlace de WhatsApp para consultar el menu y los precios actuales.
 
-## Code of Conduct
+## Flujo general
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. El visitante entra al sitio y elige la localidad.
+2. Ve el inicio de esa localidad con fotos, informacion, ubicacion y eventos.
+3. Consulta el menu de la localidad.
+4. Para pedir, arma su pedido con platos y cantidades, llena sus datos y presiona Realizar pedido. Se abre WhatsApp con el mensaje listo para enviar.
+5. Para reservar el local, llena el formulario de reserva y presiona el boton correspondiente. Se abre WhatsApp con el mensaje listo para enviar.
 
-## Security Vulnerabilities
+## Equipo y orden de desarrollo
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+El desarrollo avanza en orden segun el responsable de cada requerimiento, y cada commit hace referencia al requerimiento que implementa.
 
-## License
+1. Nain: proyecto base, layout, base de datos de localidades y menu, seleccion de localidad, inicio, historia, menu de Santa Lucia, menu de Ojojona, WhatsApp del menu de Ojojona y PDF.
+2. Diego: servicio de mensajes de WhatsApp, pedidos, reservas, contacto, ubicacion, galeria y eventos en el local.
+3. Darwyn: acceso de clientes y administracion, eventos externos, diseno adaptable, navegacion, privacidad, advertencias de precios y panel de edicion del menu.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Clonar el proyecto
+
+```bash
+git clone https://github.com/<usuario>/<repositorio>.git
+cd <repositorio>
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
