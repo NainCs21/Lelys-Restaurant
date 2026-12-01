@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             LocationSeeder::class,
             MenuSeeder::class,
             AdminSeeder::class,
+            EventSeeder::class,
         ]);
     }
 }
