@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LocationController::class, 'index'])->name('locations.index');
 
 require __DIR__.'/auth.php';
+require __DIR__.'/admin.php';
 
 Route::prefix('{location}')
     ->where(['location' => 'santa-lucia|ojojona'])
