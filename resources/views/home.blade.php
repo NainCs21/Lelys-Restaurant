@@ -3,20 +3,32 @@
 @section('title', 'LELYS '.$location->name)
 
 @section('content')
-    <section class="rounded-2xl bg-white p-8 shadow-sm">
-        <p class="text-sm uppercase tracking-widest text-stone-500">LELYS</p>
-        <h1 class="mt-2 text-4xl font-bold">{{ $location->name }}</h1>
-        <p class="mt-4 max-w-2xl text-stone-600">{{ $location->description }}</p>
+    @php
+        $heroPath = "images/hero-{$location->slug}.jpg";
+        $hasHero = file_exists(public_path($heroPath));
+    @endphp
 
-        @if ($location->address)
-            <p class="mt-4 text-sm text-stone-500">{{ $location->address }}</p>
-        @endif
+    <section class="grid overflow-hidden rounded-2xl bg-brand-800 text-white shadow-lg {{ $hasHero ? 'md:grid-cols-2' : '' }}">
+        <div class="flex flex-col justify-center p-8 sm:p-12">
+            <p class="text-sm uppercase tracking-[0.3em] text-gold">LELYS</p>
+            <h1 class="mt-3 font-display text-5xl font-bold">{{ $location->name }}</h1>
+            <p class="mt-4 max-w-md text-brand-100">{{ $location->description }}</p>
 
-        <div class="mt-6">
-            <a href="{{ route('menu', $location) }}"
-               class="inline-block rounded-lg bg-stone-900 px-5 py-2 text-white hover:bg-stone-700">
-                Ver menú
-            </a>
+            @if ($location->address)
+                <p class="mt-4 text-sm text-brand-100/80">{{ $location->address }}</p>
+            @endif
+
+            <div class="mt-8">
+                <a href="{{ route('menu', $location) }}"
+                   class="inline-block rounded-lg bg-gold px-6 py-3 font-semibold text-stone-900 transition hover:brightness-110">
+                    Ver menú
+                </a>
+            </div>
         </div>
+
+        @if ($hasHero)
+            <img src="{{ asset($heroPath) }}" alt="Restaurante LELYS {{ $location->name }}"
+                 class="h-72 w-full object-cover object-[50%_75%] md:h-full md:min-h-[26rem]">
+        @endif
     </section>
 @endsection
