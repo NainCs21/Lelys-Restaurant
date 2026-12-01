@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('pedidos.create', $location) }}" class="mt-6 space-y-6">
+   <form method="POST" action="{{ route('pedidos.store', $location) }}" class="mt-6 space-y-6">
         @csrf
 
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
