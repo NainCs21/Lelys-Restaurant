@@ -31,4 +31,9 @@
                  class="h-72 w-full object-cover object-[50%_75%] md:h-full md:min-h-[26rem]">
         @endif
     </section>
+
+    <section class="mt-8 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-stone-200">
+    <h2 class="font-display text-2xl font-bold text-brand-800">Nuestra historia</h2>
+    <p class="mt-3 text-stone-600">{{ config('lelys.history') }}</p>
+</section>
 @endsection
