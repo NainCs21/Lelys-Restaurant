@@ -4,17 +4,74 @@ return [
 
     'name' => 'LELYS',
 
+    'tagline' => 'Restaurante, Chorizos y Pinchos',
+
     'history' => 'LELYS nació con la idea de compartir en un ambiente acogedor. Hoy recibimos a nuestros clientes en dos localidades, Santa Lucía y Ojojona.',
 
     'locations' => [
+
         'santa-lucia' => [
             'name' => 'Santa Lucía',
             'whatsapp' => env('LELYS_WHATSAPP_SANTA_LUCIA'),
+            'phone' => null,
+            'email' => null,
+            'instagram' => null,
+            'facebook' => null,
+            'maps_query' => 'Santa Lucía, Francisco Morazán, Honduras',
+            'address_note' => 'Dirección por confirmar',
+            'photos_are_reference' => true,
+            'story' => 'Santa Lucía es nuestra localidad con el menú oficial. Aquí puedes revisar la carta, preparar tu pedido para retirar y reservar el local para tu evento.',
+            'highlights' => ['Menú oficial', 'Pedidos para retirar', 'Reserva de local'],
+            'hero' => ['comedor', 'salon', 'luces', 'juegos'],
         ],
+
         'ojojona' => [
             'name' => 'Ojojona',
             'whatsapp' => env('LELYS_WHATSAPP_OJOJONA'),
+            'phone' => '2767-0010',
+            'email' => 'chorizosypinchoslelys@gmail.com',
+            'instagram' => 'chorizosypinchoslelys.hn',
+            'facebook' => 'Chorizosypinchoslelys.hn',
+            'maps_query' => 'Restaurante Lely\'s Ojojona, Honduras',
+            'address_note' => 'Barrio El Junquillo, 150 metros pasando el Hospital',
+            'photos_are_reference' => false,
+            'story' => 'En Ojojona te recibimos entre pinos y atardeceres: un comedor acogedor, un jardín con juegos para los más pequeños y un salón preparado para tus celebraciones.',
+            'highlights' => ['Comedor acogedor', 'Jardín con juegos', 'Salón para eventos'],
+            'hero' => ['fachada', 'salon', 'juegos', 'comedor'],
         ],
+    ],
+
+    'photo_categories' => [
+        'espacios' => 'Nuestros espacios',
+        'eventos' => 'Salón de eventos',
+        'juegos' => 'Jardín y juegos',
+        'platillos' => 'Platillos y bebidas',
+    ],
+
+    'photos' => [
+        ['file' => 'fachada-atardecer', 'alt' => 'Fachada del restaurante al atardecer', 'cat' => 'espacios'],
+        ['file' => 'comedor-navidad-mesa-larga', 'alt' => 'Comedor con mesa larga y decoración navideña', 'cat' => 'espacios'],
+        ['file' => 'comedor-navidad', 'alt' => 'Comedor con flores tropicales en la mesa', 'cat' => 'espacios'],
+        ['file' => 'mesa-navidad-detalle', 'alt' => 'Detalle de mesa con platos dorados', 'cat' => 'espacios'],
+        ['file' => 'mesa-navidad-flores', 'alt' => 'Mesa del comedor con flores y árbol de Navidad', 'cat' => 'espacios'],
+
+        ['file' => 'salon-mesa-dorada', 'alt' => 'Mesa redonda del salón con platos dorados', 'cat' => 'eventos'],
+        ['file' => 'salon-centro-de-mesa', 'alt' => 'Centro de mesa en el salón de eventos', 'cat' => 'eventos'],
+        ['file' => 'salon-eventos-amplio', 'alt' => 'Vista amplia del salón de eventos', 'cat' => 'eventos'],
+        ['file' => 'salon-ventanales', 'alt' => 'Salón de eventos con ventanales hacia el jardín', 'cat' => 'eventos'],
+        ['file' => 'mesa-junto-a-la-ventana', 'alt' => 'Mesa de evento junto a la ventana', 'cat' => 'eventos'],
+
+        ['file' => 'juegos-luces-atardecer', 'alt' => 'Área de juegos iluminada al atardecer', 'cat' => 'juegos'],
+        ['file' => 'juegos-atardecer', 'alt' => 'Área de juegos con cielo naranja', 'cat' => 'juegos'],
+        ['file' => 'juegos-columpios', 'alt' => 'Columpios y juegos para niños', 'cat' => 'juegos'],
+        ['file' => 'cielo-atardecer', 'alt' => 'Atardecer visto desde el restaurante', 'cat' => 'juegos'],
+
+        ['file' => 'plato-tipico-imperial', 'alt' => 'Plato con chorizo, carne y plátano maduro junto a una cerveza', 'cat' => 'platillos'],
+        ['file' => 'plato-tipico', 'alt' => 'Plato con chorizo, carne, plátano maduro y chismol', 'cat' => 'platillos'],
+        ['file' => 'michelada-terraza', 'alt' => 'Michelada en la terraza', 'cat' => 'platillos'],
+        ['file' => 'arbol-navidad-carne', 'alt' => 'Plato de carne con café frente al árbol de Navidad', 'cat' => 'platillos'],
+        ['file' => 'arbol-navidad-torrejas', 'alt' => 'Postre frente al árbol de Navidad', 'cat' => 'platillos'],
+        ['file' => 'desayuno-tipico', 'alt' => 'Desayunos típicos servidos en platos', 'cat' => 'platillos'],
     ],
 
 ];
