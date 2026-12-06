@@ -14,27 +14,51 @@ class MenuTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        $this->loadMenu();
     }
 
-    public function test_santa_lucia_muestra_su_menu_sin_aviso_de_referencia(): void
+    public function test_santa_lucia_muestra_su_menu(): void
     {
         $this->get('/santa-lucia/menu')
             ->assertOk()
-            ->assertSee('Churrasco')
-            ->assertDontSee('Sopa de mondongo')
+            ->assertSee('Plato de camarones al ajillo')
+            ->assertSee('Sopa marinera')
+            ->assertDontSee('Plato de camarones en crema y vino blanco')
             ->assertDontSee('Precios de referencia');
     }
 
-    public function test_ojojona_muestra_su_menu_con_aviso_de_referencia(): void
+    public function test_ojojona_muestra_su_propio_menu_sin_aviso_de_referencia(): void
     {
-        config(['lelys.locations.ojojona.whatsapp' => '50499999999']);
-
         $this->get('/ojojona/menu')
             ->assertOk()
-            ->assertSee('Sopa de mondongo')
-            ->assertDontSee('Churrasco')
-            ->assertSee('Precios de referencia')
-            ->assertSee('wa.me/50499999999', false);
+            ->assertSee('Plato de camarones en crema y vino blanco')
+            ->assertDontSee('Plato de camarones al ajillo')
+            ->assertDontSee('Sopa marinera')
+            ->assertDontSee('Precios de referencia');
+    }
+
+    public function test_los_platos_sin_monto_muestran_su_etiqueta(): void
+    {
+        $this->get('/santa-lucia/menu')->assertSee('Precio según tamaño');
+    }
+
+    public function test_los_licores_se_separan_por_presentacion(): void
+    {
+        $this->get('/santa-lucia/menu')
+            ->assertSee('Ron Bacardi (doble)')
+            ->assertSee('Ron Bacardi (botella)')
+            ->assertSee('L 1,500.00');
+    }
+
+    public function test_el_menu_muestra_el_pdf_y_la_carta_de_cada_localidad(): void
+    {
+        $this->get('/santa-lucia/menu')
+            ->assertSee('menus/menu-santa-lucia.pdf', false)
+            ->assertSee('images/menu/santa-lucia/', false);
+
+        $this->get('/ojojona/menu')
+            ->assertSee('menus/menu-ojojona.pdf', false)
+            ->assertSee('images/menu/ojojona/', false);
     }
 
     public function test_el_enlace_de_whatsapp_codifica_el_mensaje(): void
