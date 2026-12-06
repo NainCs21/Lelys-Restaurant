@@ -25,7 +25,7 @@ class Location extends Model
 
     public function dishes(): BelongsToMany
     {
-        return $this->belongsToMany(Dish::class)->withPivot('price');
+        return $this->belongsToMany(Dish::class)->withPivot('price', 'price_label');
     }
 
     public function menuByCategory(): Collection

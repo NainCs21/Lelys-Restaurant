@@ -17,6 +17,6 @@ class Dish extends Model
 
     public function locations(): BelongsToMany
     {
-        return $this->belongsToMany(Location::class)->withPivot('price');
+        return $this->belongsToMany(Location::class)->withPivot('price', 'price_label');
     }
 }
