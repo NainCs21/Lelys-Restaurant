@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             LocationSeeder::class,
             MenuSeeder::class,
+            AdminSeeder::class,
+            EventSeeder::class,
         ]);
     }
 }
