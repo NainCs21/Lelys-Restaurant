@@ -31,4 +31,140 @@
     --color-brand-900: #5e1311;
 
     --color-gold: #e3a948;
+    --color-ink: #1d1411;
+}
+
+/* ---------- Movimiento y efectos ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Aparición al hacer scroll (solo si JavaScript está activo) */
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal='left'] {
+    transform: translateX(-36px);
+}
+
+.js [data-reveal='right'] {
+    transform: translateX(36px);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Entrada del texto del hero */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.rise {
+    opacity: 0;
+    animation: rise 0.9s ease forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Carrusel del hero */
+.hero-slide {
+    opacity: 0;
+    transition: opacity 1.6s ease;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+@keyframes kenburns {
+    from {
+        transform: scale(1.03);
+    }
+    to {
+        transform: scale(1.14);
+    }
+}
+
+.hero-slide.is-active img {
+    animation: kenburns 10s ease-out forwards;
+}
+
+/* Cinta de texto en movimiento */
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Indicador de scroll */
+@keyframes nudge {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+.nudge {
+    animation: nudge 1.8s ease-in-out infinite;
+}
+
+/* Encabezado al hacer scroll */
+[data-header].is-scrolled {
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js [data-reveal],
+    .rise {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .hero-slide.is-active img,
+    .marquee-track,
+    .nudge {
+        animation: none;
+    }
 }
