@@ -4,65 +4,160 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'LELYS Restaurant')</title>
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="flex min-h-screen flex-col bg-stone-50 font-sans text-stone-800">
 
-    <header class="border-b-4 border-gold bg-brand-800 text-white shadow">
-        <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <a href="{{ route('locations.index') }}" class="font-display text-3xl font-bold tracking-wide text-white">LELYS</a>
+    @php
+        $navLinks = [];
+        $info = [];
 
-            @isset($location)
-                <div class="flex flex-wrap items-center gap-4 text-sm">
-                    <a href="{{ route('home', $location) }}" class="text-brand-100 hover:text-white">Inicio</a>
-                    <a href="{{ route('menu', $location) }}" class="text-brand-100 hover:text-white">Menú</a>
+        if (isset($location)) {
+            $info = config('lelys.locations.'.$location->slug, []);
+            $navLinks[] = ['Inicio', route('home', $location)];
+            $navLinks[] = ['Menú', route('menu', $location)];
 
-                    @if (Route::has('pedidos.create'))
-                        <a href="{{ route('pedidos.create', $location) }}" class="text-brand-100 hover:text-white">Pedidos</a>
-                    @endif
-                    @if (Route::has('reservas.create'))
-                        <a href="{{ route('reservas.create', $location) }}" class="text-brand-100 hover:text-white">Reservar local</a>
-                    @endif
-                    @if (Route::has('eventos.index'))
-                        <a href="{{ route('eventos.index', $location) }}" class="text-brand-100 hover:text-white">Eventos</a>
-                    @endif
+            if (Route::has('pedidos.create')) {
+                $navLinks[] = ['Pedidos', route('pedidos.create', $location)];
+            }
+            if (Route::has('reservas.create')) {
+                $navLinks[] = ['Reservar local', route('reservas.create', $location)];
+            }
+            if (Route::has('eventos.index')) {
+                $navLinks[] = ['Eventos', route('eventos.index', $location)];
+            }
+        }
+    @endphp
 
-                    <span class="rounded-full bg-brand-900 px-3 py-1 font-semibold text-gold">{{ $location->name }}</span>
-                    <a href="{{ route('locations.index') }}" class="text-brand-100 underline hover:text-white">Cambiar localidad</a>
+    <header data-header class="sticky top-0 z-50 border-b-2 border-gold bg-brand-900/95 text-white backdrop-blur transition-shadow">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+            <a href="{{ route('locations.index') }}" class="flex items-baseline gap-3">
+                <span class="font-display text-3xl font-bold tracking-wide text-white">LELYS</span>
+                <span class="hidden text-[0.65rem] uppercase tracking-[0.25em] text-gold xl:inline">{{ config('lelys.tagline') }}</span>
+            </a>
+
+            @if ($navLinks)
+                <div class="hidden items-center gap-1 text-sm lg:flex">
+                    @foreach ($navLinks as [$label, $url])
+                        <a href="{{ $url }}"
+                           class="rounded-full px-3 py-1.5 transition {{ url()->current() === $url ? 'bg-white/15 text-gold' : 'text-brand-100 hover:bg-white/10 hover:text-white' }}">
+                            {{ $label }}
+                        </a>
+                    @endforeach
                 </div>
-            @endisset
+            @endif
 
-            <div class="flex items-center gap-3 text-sm">
-                @auth
-                    <span class="text-gold">{{ auth()->user()->name }}</span>
-                    @if (auth()->user()->isAdmin())
-                        <a href="{{ url('/admin') }}" class="text-brand-100 underline hover:text-white">Panel</a>
-                    @endif
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-brand-100 underline hover:text-white">Salir</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="text-brand-100 hover:text-white">Ingresar</a>
-                    <a href="{{ route('register') }}" class="text-brand-100 hover:text-white">Registrarse</a>
-                @endauth
+            <div class="hidden items-center gap-3 text-sm lg:flex">
+                @isset($location)
+                    <span class="rounded-full bg-black/30 px-3 py-1 font-semibold text-gold">{{ $location->name }}</span>
+                    <a href="{{ route('locations.index') }}" class="text-brand-100 underline hover:text-white">Cambiar</a>
+                    <span class="h-5 w-px bg-white/20"></span>
+                @endisset
+                @include('partials.auth-links')
             </div>
+
+            <button type="button" data-nav-toggle aria-expanded="false" aria-label="Abrir menú"
+                    class="rounded-lg p-2 text-white transition hover:bg-white/10 lg:hidden">
+                <svg data-icon-open class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg data-icon-close class="hidden h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </nav>
+
+        <div data-nav-panel class="hidden border-t border-white/10 bg-brand-900 lg:hidden">
+            <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-base">
+                @foreach ($navLinks as [$label, $url])
+                    <a href="{{ $url }}"
+                       class="rounded-lg px-3 py-2.5 {{ url()->current() === $url ? 'bg-white/15 text-gold' : 'text-brand-100 hover:bg-white/10' }}">
+                        {{ $label }}
+                    </a>
+                @endforeach
+
+                @isset($location)
+                    <div class="mt-2 flex items-center justify-between rounded-lg bg-black/30 px-3 py-2.5 text-sm">
+                        <span class="font-semibold text-gold">{{ $location->name }}</span>
+                        <a href="{{ route('locations.index') }}" class="text-brand-100 underline">Cambiar localidad</a>
+                    </div>
+                @endisset
+
+                <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-white/10 px-3 pt-4 text-sm">
+                    @include('partials.auth-links')
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        @yield('content')
-    </main>
+    @yield('hero')
 
-    <footer class="border-t-4 border-gold bg-stone-900 text-stone-300">
-        <div class="mx-auto max-w-6xl px-4 py-6 text-sm">
-            LELYS Restaurant. Santa Lucía y Ojojona.
+    @hasSection('fullwidth')
+        @yield('fullwidth')
+    @endif
+
+    @hasSection('content')
+        <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+            @yield('content')
+        </main>
+    @else
+        <div class="flex-1"></div>
+    @endif
+
+    <footer class="border-t-4 border-gold bg-ink text-stone-300">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm md:grid-cols-3">
+            <div>
+                <p class="font-display text-3xl font-bold text-white">LELYS</p>
+                <p class="mt-1 text-xs uppercase tracking-[0.25em] text-gold">{{ config('lelys.tagline') }}</p>
+                <p class="mt-4 max-w-xs text-stone-400">Compartir en un ambiente acogedor. Santa Lucía y Ojojona.</p>
+            </div>
+
+            <div>
+                <p class="font-semibold uppercase tracking-wider text-white">Explora</p>
+                <ul class="mt-3 space-y-2">
+                    @forelse ($navLinks as [$label, $url])
+                        <li><a href="{{ $url }}" class="transition hover:text-gold">{{ $label }}</a></li>
+                    @empty
+                        <li><a href="{{ route('locations.index') }}" class="transition hover:text-gold">Elegir localidad</a></li>
+                    @endforelse
+                </ul>
+            </div>
+
+            <div>
+                <p class="font-semibold uppercase tracking-wider text-white">
+                    {{ isset($location) ? 'LELYS '.$location->name : 'Localidades' }}
+                </p>
+                <ul class="mt-3 space-y-2 text-stone-400">
+                    @isset($location)
+                        <li>{{ $info['address_note'] ?? $location->address }}</li>
+                        @if (! empty($info['phone']))
+                            <li><a href="tel:+504{{ preg_replace('/\D/', '', $info['phone']) }}" class="transition hover:text-gold">Tel. {{ $info['phone'] }}</a></li>
+                        @endif
+                        @if (! empty($info['email']))
+                            <li><a href="mailto:{{ $info['email'] }}" class="break-all transition hover:text-gold">{{ $info['email'] }}</a></li>
+                        @endif
+                    @else
+                        <li>Santa Lucía</li>
+                        <li>Ojojona</li>
+                    @endisset
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 py-4 text-center text-xs text-stone-500">
+            LELYS Restaurant. Los pedidos y las reservas se confirman por WhatsApp.
         </div>
     </footer>
+
+    @if (isset($location) && ! empty($info['whatsapp']))
+        <a href="{{ $location->whatsappUrl('Hola LELYS '.$location->name.', quisiera hacer una consulta.') }}"
+           target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"
+           class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-green-600 px-4 py-3 font-semibold text-white shadow-lg shadow-black/30 transition hover:scale-105 hover:bg-green-700">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/><path stroke-linecap="round" d="M9 10h6M9 14h4"/></svg>
+            <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+    @endif
 
     @stack('scripts')
 </body>
