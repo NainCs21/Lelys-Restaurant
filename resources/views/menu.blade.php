@@ -3,10 +3,9 @@
 @section('title', 'Menú | LELYS '.$location->name)
 
 @php
-    $pages = $location->slug === 'ojojona'
-        ? collect(glob(public_path('images/menu/ojojona/*.jpg')))->map(fn ($p) => basename($p))->sort()->values()
-        : collect();
-    $pdf = $location->slug === 'ojojona' && file_exists(public_path('menus/menu-ojojona.pdf')) ? asset('menus/menu-ojojona.pdf') : null;
+    $slug = $location->slug;
+    $pages = collect(glob(public_path('images/menu/'.$slug.'/*.jpg')))->map(fn ($p) => basename($p))->sort()->values();
+    $pdf = file_exists(public_path('menus/menu-'.$slug.'.pdf')) ? asset('menus/menu-'.$slug.'.pdf') : null;
 @endphp
 
 @section('hero')
@@ -81,13 +80,13 @@
 
     @if ($pages->isNotEmpty())
         <section class="mt-16" data-reveal>
-            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de Ojojona</h2>
+            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de {{ $location->name }}</h2>
             <p class="mt-1 text-stone-600">Toca una página para verla en grande.</p>
             <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach ($pages as $i => $file)
-                    <a href="{{ asset('images/menu/ojojona/'.$file) }}" data-lightbox="carta" data-caption="Carta Ojojona, página {{ $i + 1 }}"
+                    <a href="{{ asset('images/menu/'.$slug.'/'.$file) }}" data-lightbox="carta" data-caption="Carta {{ $location->name }}, página {{ $i + 1 }}"
                        class="block overflow-hidden rounded-xl shadow ring-1 ring-stone-200 transition hover:-translate-y-1 hover:shadow-lg">
-                        <img src="{{ asset('images/menu/ojojona/'.$file) }}" alt="Carta Ojojona, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/menu/'.$slug.'/'.$file) }}" alt="Carta {{ $location->name }}, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
                     </a>
                 @endforeach
             </div>
