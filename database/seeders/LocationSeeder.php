@@ -11,16 +11,16 @@ class LocationSeeder extends Seeder
     {
         Location::updateOrCreate(['slug' => 'santa-lucia'], [
             'name' => 'Santa Lucía',
-            'description' => 'Nuestro menú oficial, para compartir en un ambiente acogedor.',
-            'address' => 'Dirección por confirmar',
+            'description' => 'Restaurante, chorizos y pinchos en un ambiente acogedor para compartir.',
+            'address' => 'Santa Lucía F.M., Barrio El Centro, frente al parque municipal',
             'is_reference' => false,
         ]);
 
         Location::updateOrCreate(['slug' => 'ojojona'], [
             'name' => 'Ojojona',
-            'description' => 'Sede de Ojojona. Su menú es de referencia, basado en el de Santa Lucía.',
-            'address' => 'Dirección por confirmar',
-            'is_reference' => true,
+            'description' => 'Sede de Ojojona, con área de juegos y un ambiente familiar.',
+            'address' => 'Barrio El Junquillo, 150 metros pasando el Hospital',
+            'is_reference' => false,
         ]);
     }
 }
