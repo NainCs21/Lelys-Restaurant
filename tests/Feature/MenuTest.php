@@ -88,6 +88,24 @@ public function test_el_coffeeshop_de_ojojona_es_solo_informativo(): void
         ->assertSee('Frappe de Oreo')
         ->assertSee('Solo informativo');
 }
+public function test_el_menu_y_el_pedido_advierten_que_los_precios_pueden_cambiar(): void
+{
+    $this->get('/ojojona/menu')->assertSee('Los precios pueden cambiar sin previo aviso');
+    $this->get('/santa-lucia/pedido')->assertSee('Los precios pueden cambiar sin previo aviso');
+}
+
+public function test_la_pagina_de_privacidad_carga_en_ambas_localidades(): void
+{
+    $this->get('/santa-lucia/privacidad')->assertOk()->assertSee('Privacidad');
+    $this->get('/ojojona/privacidad')->assertOk()->assertSee('no los guarda');
+}
+
+public function test_las_categorias_del_menu_son_plegables(): void
+{
+    $this->get('/santa-lucia/menu')
+        ->assertSee('<details id="cat-sopas"', false)
+        ->assertSee('<summary', false);
+}
 
     public function test_el_enlace_de_whatsapp_codifica_el_mensaje(): void
     {

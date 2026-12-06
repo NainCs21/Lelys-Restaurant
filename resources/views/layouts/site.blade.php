@@ -147,6 +147,9 @@
 
         <div class="border-t border-white/10 py-4 text-center text-xs text-stone-500">
             LELYS Restaurant. Los pedidos y las reservas se confirman por WhatsApp.
+            @isset($location)
+                <a href="{{ route('privacidad', $location) }}" class="ml-2 underline hover:text-gold">Privacidad</a>
+            @endisset
         </div>
     </footer>
 

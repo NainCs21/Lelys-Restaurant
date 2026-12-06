@@ -33,6 +33,8 @@
 @endsection
 
 @section('content')
+    <div class="mt-6">@include('partials.price-warning')</div>
+
     @if ($menu->isNotEmpty())
         <div class="no-scrollbar sticky top-16 z-20 -mx-4 mt-6 flex gap-2 overflow-x-auto bg-stone-50/90 px-4 py-3 backdrop-blur">
             @foreach ($menu as $category => $dishes)
@@ -46,9 +48,13 @@
 
     <div class="mt-4 space-y-5">
         @forelse ($menu as $category => $dishes)
-            <section id="cat-{{ Str::slug($category) }}" data-menu-section="{{ Str::slug($category) }}" data-reveal
-                     class="scroll-mt-32 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-                <h2 class="bg-brand-800 px-6 py-3 font-display text-2xl font-semibold text-white">{{ $category }}</h2>
+            <details id="cat-{{ Str::slug($category) }}" data-menu-section="{{ Str::slug($category) }}" data-reveal open
+                     class="group scroll-mt-32 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                <summary class="flex cursor-pointer list-none items-center justify-between bg-brand-800 px-6 py-3 font-display text-2xl font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <h2>{{ $category }}</h2>
+                    <span class="text-sm font-sans font-semibold text-brand-100 group-open:hidden">Ver</span>
+                    <span class="hidden text-sm font-sans font-semibold text-brand-100 group-open:inline">Ocultar</span>
+                </summary>
                 <ul class="divide-y divide-stone-100 px-6 pb-2">
                     @foreach ($dishes as $dish)
                         <li class="flex items-start justify-between gap-4 py-4">
@@ -66,7 +72,7 @@
                         </li>
                     @endforeach
                 </ul>
-            </section>
+            </details>
         @empty
             <p class="text-stone-500">No hay platos registrados para esta localidad.</p>
         @endforelse
