@@ -16,6 +16,7 @@ Route::prefix('{location}')
     ->group(function () {
         Route::get('/', [HomeController::class, 'show'])->name('home');
         Route::get('/menu', MenuController::class)->name('menu');
+        Route::get('/privacidad', fn () => view('legal.privacidad'))->name('privacidad');
         require __DIR__.'/pedidos.php';
         require __DIR__.'/eventos.php';
     });

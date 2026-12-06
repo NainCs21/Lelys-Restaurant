@@ -9,7 +9,7 @@
         <p class="font-semibold text-brand-800">Solo recoger en el local, sin delivery.</p>
         <p class="mt-1">Al enviar, se abre WhatsApp con tu pedido listo para mandar al restaurante.</p>
     </div>
-
+   <div class="mt-4">@include('partials.price-warning')</div>
    <form method="POST" action="{{ route('pedidos.store', $location) }}" class="mt-6 space-y-6">
         @csrf
 

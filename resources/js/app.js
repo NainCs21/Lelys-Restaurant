@@ -237,6 +237,7 @@ function initMenuChips() {
     chips.forEach((chip) =>
         chip.addEventListener('click', () => {
             const target = sections.find((section) => section.dataset.menuSection === chip.dataset.menuChip);
+            if (target && target.tagName === 'DETAILS') target.open = true;
             target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
         })
     );
