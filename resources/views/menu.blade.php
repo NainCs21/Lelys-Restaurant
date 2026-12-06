@@ -3,10 +3,9 @@
 @section('title', 'Menú | LELYS '.$location->name)
 
 @php
-    $pages = $location->slug === 'ojojona'
-        ? collect(glob(public_path('images/menu/ojojona/*.jpg')))->map(fn ($p) => basename($p))->sort()->values()
-        : collect();
-    $pdf = $location->slug === 'ojojona' && file_exists(public_path('menus/menu-ojojona.pdf')) ? asset('menus/menu-ojojona.pdf') : null;
+    $slug = $location->slug;
+    $pages = collect(glob(public_path('images/menu/'.$slug.'/*.jpg')))->map(fn ($p) => basename($p))->sort()->values();
+    $pdf = file_exists(public_path('menus/menu-'.$slug.'.pdf')) ? asset('menus/menu-'.$slug.'.pdf') : null;
 @endphp
 
 @section('hero')
@@ -16,12 +15,19 @@
         <div class="mx-auto max-w-6xl px-4">
             <p class="rise text-sm font-bold uppercase tracking-[0.3em] text-gold">LELYS {{ $location->name }}</p>
             <h1 class="rise mt-3 font-display text-5xl font-bold sm:text-6xl" style="--delay:.15s">Menú de {{ $location->name }}</h1>
-            @if ($pdf)
-                <a href="{{ $pdf }}" target="_blank" rel="noopener" download
-                   class="rise mt-6 inline-block rounded-full bg-gold px-6 py-3 font-bold text-stone-900 transition hover:-translate-y-0.5 hover:brightness-110" style="--delay:.3s">
-                    Descargar menú en PDF
+            <div class="rise mt-6 flex flex-wrap gap-3" style="--delay:.3s">
+                @if ($pdf)
+                    <a href="{{ $pdf }}" target="_blank" rel="noopener" download
+                       class="inline-block rounded-full bg-gold px-6 py-3 font-bold text-stone-900 transition hover:-translate-y-0.5 hover:brightness-110">
+                        Descargar menú en PDF
+                    </a>
+                @endif
+                <a href="{{ $location->whatsappUrl('Hola LELYS '.$location->name.', quisiera consultar el menú y los precios vigentes.') }}"
+                   target="_blank" rel="noopener"
+                   class="inline-block rounded-full border-2 border-white/80 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+                    Consultar el menú por WhatsApp
                 </a>
-            @endif
+            </div>
         </div>
     </section>
 @endsection
@@ -52,9 +58,11 @@
                                     <p class="text-sm text-stone-500">{{ $dish->description }}</p>
                                 @endif
                             </div>
-                            <span class="whitespace-nowrap rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-700">
-                                {{ $dish->pivot->price !== null ? 'L '.number_format($dish->pivot->price, 2) : $dish->pivot->price_label }}
-                            </span>
+                            @if ($dish->pivot->price !== null || $dish->pivot->price_label)
+                                <span class="whitespace-nowrap rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-700">
+                                    {{ $dish->pivot->price !== null ? 'L '.number_format($dish->pivot->price, 2) : $dish->pivot->price_label }}
+                                </span>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
@@ -66,13 +74,13 @@
 
     @if ($pages->isNotEmpty())
         <section class="mt-16" data-reveal>
-            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de Ojojona</h2>
+            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de {{ $location->name }}</h2>
             <p class="mt-1 text-stone-600">Toca una página para verla en grande.</p>
             <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach ($pages as $i => $file)
-                    <a href="{{ asset('images/menu/ojojona/'.$file) }}" data-lightbox="carta" data-caption="Carta Ojojona, página {{ $i + 1 }}"
+                    <a href="{{ asset('images/menu/'.$slug.'/'.$file) }}" data-lightbox="carta" data-caption="Carta {{ $location->name }}, página {{ $i + 1 }}"
                        class="block overflow-hidden rounded-xl shadow ring-1 ring-stone-200 transition hover:-translate-y-1 hover:shadow-lg">
-                        <img src="{{ asset('images/menu/ojojona/'.$file) }}" alt="Carta Ojojona, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/menu/'.$slug.'/'.$file) }}" alt="Carta {{ $location->name }}, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
                     </a>
                 @endforeach
             </div>

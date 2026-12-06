@@ -32,8 +32,11 @@ Con esto el restaurante recibe cada solicitud completa y con el mismo formato, s
 
 ## Localidades
 
-- Santa Lucia: menu oficial con precios y menu descargable en PDF.
-- Ojojona: menu de referencia basado en el de Santa Lucia. Cambian aproximadamente tres platos y los precios, por lo que se muestra la advertencia de confirmar la informacion vigente con el restaurante. Incluye enlace de WhatsApp para consultar el menu y los precios actuales.
+- Santa Lucia: menu con precios, menu descargable en PDF y carta original en imagenes.
+- Ojojona: menu propio con precios, menu descargable en PDF y carta original en imagenes. Los platos sin monto (por ejemplo el pescado frito, que depende del tamano) muestran una etiqueta en lugar del precio y no se pueden pedir desde el formulario.
+- En ambas, el boton Consultar el menu por WhatsApp abre un mensaje listo para preguntar por el menu y los precios vigentes.
+
+Los datos del menu estan en la base de datos (tablas menu_categories, dishes y dish_location). La carga inicial esta en database/sql/menu.sql y despues se administran desde el panel de edicion del menu.
 
 ## Flujo general
 

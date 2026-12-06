@@ -61,6 +61,34 @@ class MenuTest extends TestCase
             ->assertSee('images/menu/ojojona/', false);
     }
 
+    public function test_cada_localidad_tiene_su_boton_para_consultar_el_menu_por_whatsapp(): void
+{
+    config([
+        'lelys.locations.santa-lucia.whatsapp' => '50411111111',
+        'lelys.locations.ojojona.whatsapp' => '50422222222',
+    ]);
+
+    $this->get('/santa-lucia/menu')
+        ->assertSee('Consultar el menú por WhatsApp')
+        ->assertSee('wa.me/50411111111', false);
+
+    $this->get('/ojojona/menu')
+        ->assertSee('Consultar el menú por WhatsApp')
+        ->assertSee('wa.me/50422222222', false);
+}
+
+public function test_el_coffeeshop_de_ojojona_es_solo_informativo(): void
+{
+    $this->get('/ojojona/menu')
+        ->assertSee('Coffeeshop')
+        ->assertSee('Frappe de Oreo')
+        ->assertDontSee('Consultar</span>', false);
+
+    $this->get('/ojojona/pedido')
+        ->assertSee('Frappe de Oreo')
+        ->assertSee('Solo informativo');
+}
+
     public function test_el_enlace_de_whatsapp_codifica_el_mensaje(): void
     {
         config(['lelys.locations.ojojona.whatsapp' => '50499999999']);

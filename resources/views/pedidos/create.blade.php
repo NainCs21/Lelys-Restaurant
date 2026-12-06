@@ -32,8 +32,10 @@
                                 <p class="font-semibold">{{ $dish->name }}</p>
                                 @if ($dish->pivot->price !== null)
                                     <p class="text-sm text-stone-500">L {{ number_format($dish->pivot->price, 2) }}</p>
-                                @else
+                                @elseif ($dish->pivot->price_label)
                                     <p class="text-sm text-stone-500">{{ $dish->pivot->price_label }}. Consúltalo por WhatsApp.</p>
+                                @else
+                                    <p class="text-sm text-stone-500">Solo informativo, no se puede pedir desde aquí.</p>
                                 @endif
                             </div>
                             @if ($dish->pivot->price !== null)
