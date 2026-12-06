@@ -3,9 +3,10 @@
 @section('title', 'Menú | LELYS '.$location->name)
 
 @php
-    $slug = $location->slug;
-    $pages = collect(glob(public_path('images/menu/'.$slug.'/*.jpg')))->map(fn ($p) => basename($p))->sort()->values();
-    $pdf = file_exists(public_path('menus/menu-'.$slug.'.pdf')) ? asset('menus/menu-'.$slug.'.pdf') : null;
+    $pages = $location->slug === 'ojojona'
+        ? collect(glob(public_path('images/menu/ojojona/*.jpg')))->map(fn ($p) => basename($p))->sort()->values()
+        : collect();
+    $pdf = $location->slug === 'ojojona' && file_exists(public_path('menus/menu-ojojona.pdf')) ? asset('menus/menu-ojojona.pdf') : null;
 @endphp
 
 @section('hero')
@@ -26,21 +27,6 @@
 @endsection
 
 @section('content')
-    @if ($location->is_reference)
-        <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            <p class="font-semibold">Precios de referencia</p>
-            <p class="mt-1">
-                Este menú es de referencia, basado en el de Santa Lucía. En Ojojona pueden cambiar
-                aproximadamente tres platos y los precios. Confirma la información vigente con el restaurante.
-            </p>
-            <a href="{{ $location->whatsappUrl('Hola LELYS, quiero consultar el menú y los precios vigentes de Ojojona.') }}"
-               target="_blank" rel="noopener"
-               class="mt-3 inline-block rounded-lg bg-green-700 px-4 py-2 text-white hover:bg-green-800">
-                Consultar menú y precios por WhatsApp
-            </a>
-        </div>
-    @endif
-
     @if ($menu->isNotEmpty())
         <div class="no-scrollbar sticky top-16 z-20 -mx-4 mt-6 flex gap-2 overflow-x-auto bg-stone-50/90 px-4 py-3 backdrop-blur">
             @foreach ($menu as $category => $dishes)
@@ -67,7 +53,7 @@
                                 @endif
                             </div>
                             <span class="whitespace-nowrap rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-700">
-                                L {{ number_format($dish->pivot->price, 2) }}
+                                {{ $dish->pivot->price !== null ? 'L '.number_format($dish->pivot->price, 2) : $dish->pivot->price_label }}
                             </span>
                         </li>
                     @endforeach
@@ -80,13 +66,13 @@
 
     @if ($pages->isNotEmpty())
         <section class="mt-16" data-reveal>
-            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de {{ $location->name }}</h2>
+            <h2 class="font-display text-3xl font-bold text-brand-800">Carta original de Ojojona</h2>
             <p class="mt-1 text-stone-600">Toca una página para verla en grande.</p>
             <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach ($pages as $i => $file)
-                    <a href="{{ asset('images/menu/'.$slug.'/'.$file) }}" data-lightbox="carta" data-caption="Carta {{ $location->name }}, página {{ $i + 1 }}"
+                    <a href="{{ asset('images/menu/ojojona/'.$file) }}" data-lightbox="carta" data-caption="Carta Ojojona, página {{ $i + 1 }}"
                        class="block overflow-hidden rounded-xl shadow ring-1 ring-stone-200 transition hover:-translate-y-1 hover:shadow-lg">
-                        <img src="{{ asset('images/menu/'.$slug.'/'.$file) }}" alt="Carta {{ $location->name }}, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/menu/ojojona/'.$file) }}" alt="Carta Ojojona, página {{ $i + 1 }}" loading="lazy" class="aspect-[3/4] w-full object-cover">
                     </a>
                 @endforeach
             </div>

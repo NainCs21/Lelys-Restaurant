@@ -10,12 +10,6 @@
         <p class="mt-1">Al enviar, se abre WhatsApp con tu pedido listo para mandar al restaurante.</p>
     </div>
 
-    @if ($location->is_reference)
-        <div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            Los precios de Ojojona son de referencia. El restaurante confirmará el total por WhatsApp.
-        </div>
-    @endif
-
    <form method="POST" action="{{ route('pedidos.store', $location) }}" class="mt-6 space-y-6">
         @csrf
 
@@ -36,13 +30,19 @@
                         <li class="flex items-center justify-between gap-4 py-3">
                             <div>
                                 <p class="font-semibold">{{ $dish->name }}</p>
-                                <p class="text-sm text-stone-500">L {{ number_format($dish->pivot->price, 2) }}</p>
+                                @if ($dish->pivot->price !== null)
+                                    <p class="text-sm text-stone-500">L {{ number_format($dish->pivot->price, 2) }}</p>
+                                @else
+                                    <p class="text-sm text-stone-500">{{ $dish->pivot->price_label }}. Consúltalo por WhatsApp.</p>
+                                @endif
                             </div>
-                            <input type="number" min="0" max="20"
-                                   name="items[{{ $dish->id }}]"
-                                   value="{{ old('items.'.$dish->id, 0) }}"
-                                   data-price="{{ $dish->pivot->price }}"
-                                   class="w-20 rounded-lg border border-stone-300 px-2 py-1 text-center">
+                            @if ($dish->pivot->price !== null)
+                                <input type="number" min="0" max="20"
+                                       name="items[{{ $dish->id }}]"
+                                       value="{{ old('items.'.$dish->id, 0) }}"
+                                       data-price="{{ $dish->pivot->price }}"
+                                       class="w-20 rounded-lg border border-stone-300 px-2 py-1 text-center">
+                            @endif
                         </li>
                     @endforeach
                 </ul>
