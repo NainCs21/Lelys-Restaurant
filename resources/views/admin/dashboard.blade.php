@@ -5,7 +5,10 @@
 @section('content')
     <h1 class="font-display text-4xl font-bold text-brand-800">Panel de administración</h1>
     <p class="mt-2 text-stone-600">Resumen general del sitio.</p>
-
+    <a href="{{ url('/panel') }}"
+       class="mt-4 inline-block rounded-full bg-brand-800 px-6 py-3 font-bold text-white transition hover:bg-brand-700">
+        Editar menú
+    </a>
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
             <p class="text-sm text-stone-500">Localidades</p>
