@@ -5,8 +5,22 @@
 @php
     $info = config('lelys.locations.'.$location->slug, []);
     $slides = $info['hero'] ?? ['fachada'];
-    $photos = config('lelys.photos');
-    $categories = config('lelys.photo_categories');
+    $heroDir = $info['hero_dir'] ?? 'hero';
+    $galleryDir = $info['gallery_dir'] ?? 'galeria';
+    $photos = $info['photos'] ?? config('lelys.photos');
+    $categories = array_intersect_key(
+        config('lelys.photo_categories'),
+        array_flip(array_column($photos, 'cat'))
+    );
+    $storyImages = $info['story_images'] ?? [
+        ['fachada-atardecer', 'Fachada del restaurante al atardecer'],
+        ['plato-tipico', 'Plato típico con chorizo, carne y plátano'],
+    ];
+    $flavors = $info['flavors'] ?? [
+        ['plato-tipico-imperial', 'Chorizo, carne y plátano maduro'],
+        ['desayuno-tipico', 'Desayunos típicos'],
+        ['michelada-terraza', 'Bebidas heladas en la terraza'],
+    ];
     $mapsUrl = $location->maps_url ?: ($info['maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query='.urlencode($info['maps_query'] ?? $location->name.', Honduras'));
     $mapsEmbedUrl = $location->maps_embed_url ?: ($info['maps_embed_url'] ?? null);
     $hasPedidos = Route::has('pedidos.create');
@@ -19,7 +33,7 @@
     <section data-hero class="relative isolate flex min-h-[560px] h-[88svh] items-center overflow-hidden bg-ink text-white">
         @foreach ($slides as $i => $slide)
             <div data-hero-slide class="hero-slide absolute inset-0 -z-10 {{ $i === 0 ? 'is-active' : '' }}">
-                <img src="{{ asset('images/hero/'.$slide.'.jpg') }}" alt=""
+                <img src="{{ asset('images/'.$heroDir.'/'.$slide.'.jpg') }}" alt=""
                      class="h-full w-full object-cover" {{ $i === 0 ? '' : 'loading=lazy' }}>
             </div>
         @endforeach
@@ -126,9 +140,9 @@
     </div>
 
     <div class="relative mx-auto h-[28rem] w-full max-w-md sm:h-[34rem]" data-reveal="right">
-        <img src="{{ asset('images/galeria/fachada-atardecer.jpg') }}" alt="Fachada del restaurante al atardecer" loading="lazy"
+        <img src="{{ asset('images/'.$galleryDir.'/'.$storyImages[0][0].'.jpg') }}" alt="{{ $storyImages[0][1] }}" loading="lazy"
              class="absolute left-0 top-0 h-[78%] w-[72%] rounded-2xl object-cover shadow-2xl ring-4 ring-white">
-        <img src="{{ asset('images/galeria/plato-tipico.jpg') }}" alt="Plato típico con chorizo, carne y plátano" loading="lazy"
+        <img src="{{ asset('images/'.$galleryDir.'/'.$storyImages[1][0].'.jpg') }}" alt="{{ $storyImages[1][1] }}" loading="lazy"
              class="absolute bottom-0 right-0 h-[58%] w-[56%] rounded-2xl object-cover shadow-2xl ring-4 ring-white">
         <span class="absolute -right-2 top-6 rotate-6 rounded-xl bg-gold px-4 py-2 font-display text-lg font-bold text-stone-900 shadow-lg">Chorizos y Pinchos</span>
     </div>
@@ -155,13 +169,9 @@
         </div>
 
         <div class="mt-14 grid gap-6 md:grid-cols-3">
-            @foreach ([
-                ['plato-tipico-imperial', 'Chorizo, carne y plátano maduro'],
-                ['desayuno-tipico', 'Desayunos típicos'],
-                ['michelada-terraza', 'Bebidas heladas en la terraza'],
-            ] as $i => [$file, $label])
+            @foreach ($flavors as $i => [$file, $label])
                 <figure data-reveal style="--reveal-delay: {{ $i * 0.12 }}s" class="group relative overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/galeria/'.$file.'.jpg') }}" alt="{{ $label }}" loading="lazy"
+                    <img src="{{ asset('images/'.$galleryDir.'/'.$file.'.jpg') }}" alt="{{ $label }}" loading="lazy"
                          class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent"></div>
                     <figcaption class="absolute bottom-0 p-5 font-display text-xl font-semibold">{{ $label }}</figcaption>
@@ -199,9 +209,9 @@
 
     <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         @foreach ($photos as $photo)
-            <a href="{{ asset('images/galeria/'.$photo['file'].'.jpg') }}" data-lightbox="galeria" data-caption="{{ $photo['alt'] }}" data-cat="{{ $photo['cat'] }}"
+            <a href="{{ asset('images/'.$galleryDir.'/'.$photo['file'].'.jpg') }}" data-lightbox="galeria" data-caption="{{ $photo['alt'] }}" data-cat="{{ $photo['cat'] }}"
                data-reveal class="group relative block overflow-hidden rounded-xl bg-stone-200">
-                <img src="{{ asset('images/galeria/'.$photo['file'].'.jpg') }}" alt="{{ $photo['alt'] }}" loading="lazy"
+                <img src="{{ asset('images/'.$galleryDir.'/'.$photo['file'].'.jpg') }}" alt="{{ $photo['alt'] }}" loading="lazy"
                      class="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-110">
                 <span class="absolute inset-0 flex items-end bg-linear-to-t from-black/70 via-transparent to-transparent p-3 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">
                     {{ $categories[$photo['cat']] }}
@@ -291,7 +301,7 @@
         </div>
 
         <div class="relative min-h-72 bg-stone-200">
-            <img src="{{ asset('images/hero/'.($slides[1] ?? $slides[0]).'.jpg') }}" alt="Ambiente de LELYS {{ $location->name }}" loading="lazy"
+            <img src="{{ asset('images/'.$heroDir.'/'.($slides[1] ?? $slides[0]).'.jpg') }}" alt="Ambiente de LELYS {{ $location->name }}" loading="lazy"
                  class="absolute inset-0 h-full w-full object-cover">
             <div class="absolute inset-0 bg-brand-900/30"></div>
         </div>

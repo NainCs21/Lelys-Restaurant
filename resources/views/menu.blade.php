@@ -10,7 +10,7 @@
 
 @section('hero')
     <section class="relative isolate overflow-hidden bg-ink py-20 text-white">
-        <img src="{{ asset('images/hero/'.config('lelys.locations.'.$location->slug.'.hero.1', 'salon').'.jpg') }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40">
+        <img src="{{ asset('images/'.config('lelys.locations.'.$location->slug.'.hero_dir', 'hero').'/'.config('lelys.locations.'.$location->slug.'.hero.1', 'salon').'.jpg') }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40">
         <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/70 to-black/30"></div>
         <div class="mx-auto max-w-6xl px-4">
             <p class="rise text-sm font-bold uppercase tracking-[0.3em] text-gold">LELYS {{ $location->name }}</p>

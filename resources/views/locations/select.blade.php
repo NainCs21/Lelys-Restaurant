@@ -15,9 +15,10 @@
         <div class="mt-12 grid gap-6 sm:grid-cols-2">
             @foreach ($locations as $i => $item)
                 @php($hero = config('lelys.locations.'.$item->slug.'.hero.0', 'fachada'))
+                @php($heroDir = config('lelys.locations.'.$item->slug.'.hero_dir', 'hero'))
                 <a href="{{ route('home', $item) }}" data-reveal style="--reveal-delay: {{ 0.5 + $i * 0.15 }}s"
                    class="group relative block overflow-hidden rounded-3xl text-left shadow-2xl ring-1 ring-white/20">
-                    <img src="{{ asset('images/hero/'.$hero.'.jpg') }}" alt="LELYS {{ $item->name }}"
+                    <img src="{{ asset('images/'.$heroDir.'/'.$hero.'.jpg') }}" alt="LELYS {{ $item->name }}"
                          class="h-80 w-full object-cover transition duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-0 w-full p-7">
