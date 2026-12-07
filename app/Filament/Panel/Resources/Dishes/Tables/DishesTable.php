@@ -3,13 +3,17 @@
 namespace App\Filament\Panel\Resources\Dishes\Tables;
 
 use App\Models\Dish;
+use App\Models\Location;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 
 class DishesTable
 {
@@ -26,7 +30,7 @@ class DishesTable
                     ->label('Plato')
                     ->searchable(),
                 TextColumn::make('prices')
-                    ->label('Precios por localidad')
+                    ->label('Precios y disponibilidad por localidad')
                     ->state(fn (Dish $record): array => $record->locations
                         ->map(function ($location) {
                             $price = $location->pivot->price;
@@ -34,7 +38,9 @@ class DishesTable
                                 ? 'L '.number_format($price, 2)
                                 : ($location->pivot->price_label ?: 'Sin precio');
 
-                            return $location->name.': '.$text;
+                            $status = $location->pivot->is_available ? '' : ' (deshabilitado)';
+
+                            return $location->name.': '.$text.$status;
                         })
                         ->all())
                     ->listWithLineBreaks()
@@ -53,8 +59,37 @@ class DishesTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('habilitar')
+                        ->label('Habilitar en una localidad')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->schema([self::locationSelect()])
+                        ->action(fn (Collection $records, array $data) => self::setAvailability($records, (int) $data['location_id'], true))
+                        ->deselectRecordsAfterCompletion(),
+                    BulkAction::make('deshabilitar')
+                        ->label('Deshabilitar en una localidad')
+                        ->icon('heroicon-o-eye-slash')
+                        ->color('danger')
+                        ->schema([self::locationSelect()])
+                        ->action(fn (Collection $records, array $data) => self::setAvailability($records, (int) $data['location_id'], false))
+                        ->deselectRecordsAfterCompletion(),
                     DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    private static function locationSelect(): Select
+    {
+        return Select::make('location_id')
+            ->label('Localidad')
+            ->options(fn () => Location::orderBy('id')->pluck('name', 'id'))
+            ->required();
+    }
+
+    private static function setAvailability(Collection $records, int $locationId, bool $available): void
+    {
+        foreach ($records as $dish) {
+            $dish->locations()->updateExistingPivot($locationId, ['is_available' => $available]);
+        }
     }
 }

@@ -25,12 +25,32 @@ class Location extends Model
 
     public function dishes(): BelongsToMany
     {
-        return $this->belongsToMany(Dish::class)->withPivot('price', 'price_label');
+        return $this->belongsToMany(Dish::class)->withPivot('price', 'price_label', 'is_available');
+    }
+
+    public function menuCategories(): BelongsToMany
+    {
+        return $this->belongsToMany(MenuCategory::class, 'menu_category_location')->withPivot('is_available');
+    }
+
+    /**
+     * Platos que el administrador tiene habilitados en esta localidad:
+     * el plato debe estar habilitado y su categoria tambien.
+     */
+    public function availableDishes(): BelongsToMany
+    {
+        $hiddenCategories = $this->menuCategories()
+            ->wherePivot('is_available', false)
+            ->pluck('menu_categories.id');
+
+        return $this->dishes()
+            ->wherePivot('is_available', true)
+            ->whereNotIn('dishes.menu_category_id', $hiddenCategories);
     }
 
     public function menuByCategory(): Collection
     {
-        return $this->dishes()
+        return $this->availableDishes()
             ->with('category')
             ->orderBy('dishes.id')
             ->get()

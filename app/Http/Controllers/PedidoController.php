@@ -30,7 +30,7 @@ class PedidoController extends Controller
             ->map(fn ($quantity) => (int) $quantity)
             ->filter(fn ($quantity) => $quantity > 0);
 
-        $dishes = $location->dishes()
+        $dishes = $location->availableDishes()
             ->whereIn('dishes.id', $quantities->keys())
             ->whereNotNull('dish_location.price')
             ->get();
