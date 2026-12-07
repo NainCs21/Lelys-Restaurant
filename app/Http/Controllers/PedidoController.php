@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePedidoRequest;
 use App\Models\Location;
+use App\Models\Order;
 use App\Support\WhatsAppMessageBuilder;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PedidoController extends Controller
 {
@@ -13,18 +15,9 @@ class PedidoController extends Controller
         return view('pedidos.create', ['menu' => $location->menuByCategory()]);
     }
 
-    public function store(Request $request, Location $location)
+    public function store(StorePedidoRequest $request, Location $location)
     {
-        $data = $request->validate([
-            'customer' => ['required', 'string', 'max:100'],
-            'items' => ['required', 'array'],
-            'items.*' => ['nullable', 'integer', 'min:0', 'max:20'],
-            'notes' => ['nullable', 'string', 'max:300'],
-        ], [
-            'customer.required' => 'Escribe tu nombre.',
-            'items.*.integer' => 'Las cantidades deben ser números enteros.',
-            'items.*.max' => 'La cantidad máxima por plato es 20.',
-        ]);
+        $data = $request->validated();
 
         $quantities = collect($data['items'])
             ->map(fn ($quantity) => (int) $quantity)
@@ -36,6 +29,7 @@ class PedidoController extends Controller
             ->get();
 
         $items = $dishes->map(fn ($dish) => [
+            'dish_id' => $dish->id,
             'name' => $dish->name,
             'quantity' => $quantities[$dish->id],
             'price' => $dish->pivot->price,
@@ -46,6 +40,17 @@ class PedidoController extends Controller
                 ->withInput()
                 ->withErrors(['items' => 'Selecciona al menos un plato.']);
         }
+
+        DB::transaction(function () use ($location, $data, $items) {
+            $order = Order::create([
+                'location_id' => $location->id,
+                'customer' => $data['customer'],
+                'notes' => $data['notes'] ?? null,
+                'total' => collect($items)->sum(fn ($item) => $item['quantity'] * $item['price']),
+            ]);
+
+            $order->items()->createMany($items);
+        });
 
         $message = WhatsAppMessageBuilder::order(
             $location->name,
