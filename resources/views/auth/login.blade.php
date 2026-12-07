@@ -5,7 +5,9 @@
 @section('content')
     <div class="mx-auto max-w-md">
         <h1 class="font-display text-4xl font-bold text-brand-800">Ingresar</h1>
-
+        @if (session('status'))
+            <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">{{ session('status') }}</p>
+        @endif
         <form method="POST" action="{{ route('login') }}"
               class="mt-6 space-y-5 rounded-xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
             @csrf
