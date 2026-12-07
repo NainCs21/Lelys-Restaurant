@@ -1,5 +1,5 @@
 @auth
-    <span class="text-gold">{{ auth()->user()->name }}</span>
+    <span class="max-w-[11rem] truncate text-gold" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</span>
     @if (auth()->user()->isAdmin())
         <a href="{{ url('/admin') }}" class="text-brand-100 underline hover:text-white">Panel</a>
     @endif
