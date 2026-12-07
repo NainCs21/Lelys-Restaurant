@@ -34,17 +34,17 @@ class ValidacionFormulariosTest extends TestCase
         }
     }
 
-    public function test_reserva_rechaza_mas_de_800_personas(): void
+    public function test_reserva_rechaza_mas_de_900_personas(): void
     {
         foreach (['santa-lucia', 'ojojona'] as $loc) {
-            $this->post("/$loc/reservar-local", $this->reserva(['people' => 801]))
+            $this->post("/$loc/reservar-local", $this->reserva(['people' => 901]))
                 ->assertSessionHasErrors('people');
         }
     }
 
-    public function test_reserva_acepta_800_personas(): void
+    public function test_reserva_acepta_900_personas(): void
     {
-        $this->post('/ojojona/reservar-local', $this->reserva(['people' => 800]))
+        $this->post('/ojojona/reservar-local', $this->reserva(['people' => 900]))
             ->assertSessionHasNoErrors();
     }
 
