@@ -7,7 +7,8 @@
     $slides = $info['hero'] ?? ['fachada'];
     $photos = config('lelys.photos');
     $categories = config('lelys.photo_categories');
-    $mapsUrl = $location->maps_url ?: 'https://www.google.com/maps/search/?api=1&query='.urlencode($info['maps_query'] ?? $location->name.', Honduras');
+    $mapsUrl = $location->maps_url ?: ($info['maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query='.urlencode($info['maps_query'] ?? $location->name.', Honduras'));
+    $mapsEmbedUrl = $location->maps_embed_url ?: ($info['maps_embed_url'] ?? null);
     $hasPedidos = Route::has('pedidos.create');
     $hasReservas = Route::has('reservas.create');
     $hasEventos = Route::has('eventos.index');
@@ -278,7 +279,7 @@
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ $mapsUrl }}" target="_blank" rel="noopener"
                    class="rounded-full bg-brand-800 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-900">
-                    Cómo llegar
+                    Ver ubicación en Google Maps
                 </a>
                 @if (! empty($info['whatsapp']))
                     <a href="{{ $location->whatsappUrl('Hola LELYS '.$location->name.', quisiera hacer una consulta.') }}" target="_blank" rel="noopener"
@@ -296,5 +297,25 @@
         </div>
     </div>
 </section>
+
+{{-- ========== MAPA DE LA LOCALIDAD ========== --}}
+@if ($mapsEmbedUrl)
+    <section class="mx-auto max-w-6xl px-4 pb-24" id="mapa">
+        <div data-reveal>
+            <p class="text-sm font-bold uppercase tracking-[0.3em] text-brand-600">Ubicación</p>
+            <h2 class="mt-3 font-display text-4xl font-bold text-brand-800">Así llegas a LELYS {{ $location->name }}</h2>
+            <p class="mt-2 text-stone-600">{{ $info['address_note'] ?? $location->address }}</p>
+        </div>
+        <div class="mt-8 overflow-hidden rounded-3xl bg-stone-200 shadow-xl ring-1 ring-stone-200" data-reveal>
+            <iframe src="{{ $mapsEmbedUrl }}" title="Mapa de LELYS {{ $location->name }}" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                    class="block h-96 w-full border-0 sm:h-[28rem]"></iframe>
+        </div>
+        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener"
+           class="mt-6 inline-block rounded-full bg-brand-800 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-900">
+            Abrir en Google Maps
+        </a>
+    </section>
+@endif
 
 @endsection
