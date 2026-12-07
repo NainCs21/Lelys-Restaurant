@@ -16,6 +16,8 @@
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
             <label for="customer" class="block font-semibold text-brand-800">Tu nombre</label>
             <input id="customer" name="customer" type="text" value="{{ old('customer') }}"
+                   pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s.'’\-]*" title="Solo letras y espacios, sin números" maxlength="100"
+                   oninput="this.value = this.value.replace(/[^\p{L}\s.'’-]/gu, '')"
                    class="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2" required>
             @error('customer')
                 <p class="mt-1 text-sm text-brand-700">{{ $message }}</p>
